@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Village in the Shade — ตัวแก้ภาษาเซฟ (save.lst / .systemsave)</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="bg-glow"></div>
+    <main class="container">
+      <header class="topbar">
+        <div class="brand">
+          <span class="badge" data-i18n="badge">ประมวลผลในเครื่อง 100%</span>
+          <h1 data-i18n="title">Village in the Shade — เปลี่ยนภาษาไฟล์เซฟ</h1>
+          <p class="subtitle" data-i18n="subtitle">
+            เลือกไฟล์ <code>save.lst</code> (เปลี่ยนภาษาของแต่ละช่องเซฟ) หรือ <code>.systemsave</code> (เปลี่ยนภาษาเมนูหน้าแรก)
+            ทำงานในเบราว์เซอร์ของคุณเท่านั้น <strong>ไม่มีการอัปโหลดไฟล์ขึ้นเซิร์ฟเวอร์</strong>
+          </p>
+        </div>
+        <div class="lang-switch">
+          <button id="uiLangToggle" type="button" class="btn btn-ghost">EN</button>
+        </div>
+      </header>
+
+      <section class="panel path-box">
+        <div class="path-label" data-i18n="pathLabel">ตำแหน่งโฟลเดอร์เซฟบน Windows:</div>
+        <div class="path-row">
+          <code id="savePathCode">%APPDATA%\Nippon Ichi Software, Inc\Honogurashinoniwa\</code>
+          <button id="copyPathBtn" type="button" class="btn btn-secondary" data-i18n="copyBtn">
+            คัดลอก
+          </button>
+        </div>
+      </section>
+
+      <section id="dropZone" class="panel drop-zone" tabindex="0">
+        <input id="fileInput" type="file" accept=".lst,.systemsave,*" multiple hidden />
+        <div class="drop-icon">📂</div>
+        <h2 data-i18n="dropTitle">ลากไฟล์ <code>save.lst</code> หรือ <code>.systemsave</code> มาวางที่นี่</h2>
+        <p data-i18n="dropHint">หรือกดปุ่มด้านล่างเพื่อเลือกไฟล์จากเครื่องของคุณ (สามารถเลือกพร้อมกันทั้ง 2 ไฟล์ได้)</p>
+        <button id="pickFileBtn" type="button" class="btn btn-primary" data-i18n="pickBtn">
+          เลือกไฟล์เซฟ
+        </button>
+      </section>
+
+      <section id="statusBanner" class="status hidden" role="status"></section>
+
+      <section id="saveListSection" class="panel hidden">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="saveListHeading">รายการช่องเซฟใน save.lst</h2>
+            <p id="saveListMeta" class="muted"></p>
+          </div>
+          <div class="quick-actions">
+            <button id="setAllEnBtn" type="button" class="btn btn-secondary" data-i18n="setAllEn">
+              ตั้งทุกช่องเป็น English
+            </button>
+            <button id="downloadSaveListBtn" type="button" class="btn btn-primary" data-i18n="downloadSaveList">
+              บันทึกและดาวน์โหลด save.lst
+            </button>
+          </div>
+        </div>
+        <div id="slotsGrid" class="slots-grid"></div>
+      </section>
+
+      <section id="systemSaveSection" class="panel hidden">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="sysSaveHeading">ภาษาเมนูหลักใน .systemsave</h2>
+            <p id="sysSaveMeta" class="muted"></p>
+          </div>
+          <button id="downloadSysSaveBtn" type="button" class="btn btn-primary" data-i18n="downloadSysSave">
+            บันทึกและดาวน์โหลด .systemsave
+          </button>
+        </div>
+        <div class="slot-card single-card">
+          <div class="slot-info">
+            <div class="slot-title" data-i18n="sysSettingTitle">SETTING_DISPLAY_LANGUAGE (คีย์ 30001)</div>
+            <div class="slot-meta" data-i18n="sysSettingDesc">คุมภาษาของหน้าเมนูแรกและหน้า Options ก่อนโหลดเข้าเซฟ</div>
+          </div>
+          <div class="slot-control">
+            <label for="sysLangSelect" data-i18n="langLabel">ภาษา:</label>
+            <select id="sysLangSelect"></select>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel info-box">
+        <h3 data-i18n="howTitle">วิธีใช้งานสั้นๆ</h3>
+        <ol>
+          <li data-i18n="how1">สำรองไฟล์ <code>save.lst</code> (และ <code>.systemsave</code>) เดิมไว้ก่อนเพื่อความปลอดภัย</li>
+          <li data-i18n="how2">เลือกไฟล์ <code>save.lst</code> แล้วเปลี่ยนภาษาของช่องเซฟที่ต้องการ</li>
+          <li data-i18n="how3">กด <strong>บันทึกและดาวน์โหลด save.lst</strong> แล้วนำไฟล์ไปวางทับในโฟลเดอร์เซฟของเกม</li>
+          <li data-i18n="how4">เข้าเกมแล้วโหลดเซฟตามปกติ (ตัวเกมจะอ่านภาษาที่แก้ไว้จาก <code>save.lst</code> ทันที)</li>
+        </ol>
+      </section>
+
+      <footer class="footer">
+        <span data-i18n="footerNote">Client-side only • ข้อมูลทุกอย่างประมวลผลในเบราว์เซอร์ของคุณ</span>
+        <a
+          href="https://github.com/supakiat2018/VillageInTheShade-SaveToEN"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub Repository
+        </a>
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
