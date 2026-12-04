@@ -14,7 +14,7 @@
           <span class="badge" data-i18n="badge">ประมวลผลในเครื่อง 100%</span>
           <h1 data-i18n="title">Village in the Shade — เปลี่ยนภาษาไฟล์เซฟ</h1>
           <p class="subtitle" data-i18n="subtitle">
-            เลือกไฟล์ <code>save.lst</code> (เปลี่ยนภาษาของแต่ละช่องเซฟ) หรือ <code>.systemsave</code> (เปลี่ยนภาษาเมนูหน้าแรก)
+            เลือกไฟล์ <code>save.lst</code> (เปลี่ยนภาษาของแต่ละช่องเซฟ) และ <code>.systemsave</code> (เปลี่ยนภาษาเมนูหน้าแรก)
             ทำงานในเบราว์เซอร์ของคุณเท่านั้น <strong>ไม่มีการอัปโหลดไฟล์ขึ้นเซิร์ฟเวอร์</strong>
           </p>
         </div>
@@ -36,7 +36,7 @@
       <section id="dropZone" class="panel drop-zone" tabindex="0">
         <input id="fileInput" type="file" accept=".lst,.systemsave,*" multiple hidden />
         <div class="drop-icon">📂</div>
-        <h2 data-i18n="dropTitle">ลากไฟล์ <code>save.lst</code> หรือ <code>.systemsave</code> มาวางที่นี่</h2>
+        <h2 data-i18n="dropTitle">ลากไฟล์ <code>save.lst</code> และ <code>.systemsave</code> มาวางที่นี่</h2>
         <p data-i18n="dropHint">หรือกดปุ่มด้านล่างเพื่อเลือกไฟล์จากเครื่องของคุณ (สามารถเลือกพร้อมกันทั้ง 2 ไฟล์ได้)</p>
         <button id="pickFileBtn" type="button" class="btn btn-primary" data-i18n="pickBtn">
           เลือกไฟล์เซฟ
@@ -76,7 +76,7 @@
         <div class="slot-card single-card">
           <div class="slot-info">
             <div class="slot-title" data-i18n="sysSettingTitle">SETTING_DISPLAY_LANGUAGE (คีย์ 30001)</div>
-            <div class="slot-meta" data-i18n="sysSettingDesc">คุมภาษาของหน้าเมนูแรกและหน้า Options ก่อนโหลดเข้าเซฟ</div>
+            <div class="slot-meta" data-i18n="sysSettingDesc">คุมภาษาของหน้าเมนูแรกและหน้า Options ก่อนโหลดเข้าเซฟ (ไฟล์ที่เกมอ่านต้องชื่อ .systemsave มีจุดนำหน้าเสมอ)</div>
           </div>
           <div class="slot-control">
             <label for="sysLangSelect" data-i18n="langLabel">ภาษา:</label>
@@ -88,10 +88,10 @@
       <section class="panel info-box">
         <h3 data-i18n="howTitle">วิธีใช้งานสั้นๆ</h3>
         <ol>
-          <li data-i18n="how1">สำรองไฟล์ <code>save.lst</code> (และ <code>.systemsave</code>) เดิมไว้ก่อนเพื่อความปลอดภัย</li>
-          <li data-i18n="how2">เลือกไฟล์ <code>save.lst</code> แล้วเปลี่ยนภาษาของช่องเซฟที่ต้องการ</li>
-          <li data-i18n="how3">กด <strong>บันทึกและดาวน์โหลด save.lst</strong> แล้วนำไฟล์ไปวางทับในโฟลเดอร์เซฟของเกม</li>
-          <li data-i18n="how4">เข้าเกมแล้วโหลดเซฟตามปกติ (ตัวเกมจะอ่านภาษาที่แก้ไว้จาก <code>save.lst</code> ทันที)</li>
+          <li data-i18n="how1">สำรองไฟล์ <code>save.lst</code> และ <code>.systemsave</code> เดิมไว้ก่อนเพื่อความปลอดภัย</li>
+          <li data-i18n="how2">เลือกไฟล์ <code>save.lst</code> และ <code>.systemsave</code> พร้อมกัน (หรือทีละไฟล์) แล้วเลือกภาษาที่ต้องการ</li>
+          <li data-i18n="how3">กดบันทึกทั้งสองไฟล์ — สำหรับ <strong>.systemsave</strong> เบราว์เซอร์จะตัดจุดหน้าออกเหลือ <code>systemsave</code> <strong>ให้เติมจุด <code>.</code> ข้างหน้ากลับเป็น <code>.systemsave</code></strong> ในช่องชื่อไฟล์ (หรือเปลี่ยนชื่อใน Windows Explorer โดยพิมพ์ <code>.systemsave.</code>)</li>
+          <li data-i18n="how4">นำไฟล์ <code>save.lst</code> และ <code>.systemsave</code> ที่แก้แล้วไปวางทับในโฟลเดอร์เซฟของเกม แล้วเปิดเกมใช้งานได้ทันที</li>
         </ol>
       </section>
 
