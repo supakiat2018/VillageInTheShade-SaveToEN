@@ -23,7 +23,8 @@ const I18N = {
     sysSaveHeading: 'ภาษาเมนูหลักใน .systemsave',
     downloadSysSave: 'บันทึกและดาวน์โหลด .systemsave',
     sysSettingTitle: 'SETTING_DISPLAY_LANGUAGE (คีย์ 30001)',
-    sysSettingDesc: 'คุมภาษาของหน้าเมนูแรกและหน้า Options ก่อนโหลดเข้าเซฟ',
+    sysSettingDesc:
+      'คุมภาษาของหน้าเมนูแรกและหน้า Options ก่อนโหลดเข้าเซฟ (ไฟล์ที่เกมอ่านต้องชื่อ .systemsave มีจุดนำหน้าเสมอ)',
     langLabel: 'ภาษา:',
     howTitle: 'วิธีใช้งานสั้นๆ',
     how1: 'สำรองไฟล์ <code>save.lst</code> (และ <code>.systemsave</code>) เดิมไว้ก่อนเพื่อความปลอดภัย',
@@ -38,6 +39,12 @@ const I18N = {
     sysSaveMetaText: (len) => `ขนาดไฟล์ ${len.toLocaleString()} bytes`,
     loadedMsg: (name, kind) => `อ่านไฟล์ ${name} (${kind}) สำเร็จ พร้อมแก้ไข`,
     savedMsg: (name) => `สร้างไฟล์ ${name} ใหม่และตรวจสอบความถูกต้องแล้ว กำลังดาวน์โหลด...`,
+    savedSysDirectMsg: 'บันทึกไฟล์ .systemsave สำเร็จแล้ว! เปิดเกมได้เลย',
+    savedSysWrongNameMsg: (actualName) =>
+      `บันทึกเป็นชื่อ "${actualName}" แล้ว แต่ไม่มีจุด "." นำหน้า — กรุณาเปลี่ยนชื่อกลับเป็น .systemsave (ใน Windows Explorer พิมพ์ .systemsave.) และลบไฟล์เดิมออก เกมจึงจะอ่านค่าใหม่`,
+    savedSysFallbackMsg:
+      'ดาวน์โหลดไฟล์แล้ว แต่เบราว์เซอร์ตัดจุดหน้าชื่อออกเป็น "systemsave" — กรุณาเปลี่ยนชื่อกลับเป็น .systemsave (ใน Windows Explorer พิมพ์ .systemsave.) ก่อนวางทับไฟล์เดิมในโฟลเดอร์เซฟ',
+    saveCancelledMsg: 'ยกเลิกการบันทึกไฟล์',
     errPrefix: 'เกิดข้อผิดพลาด: ',
   },
   en: {
@@ -57,7 +64,8 @@ const I18N = {
     sysSaveHeading: 'Main Menu Language in .systemsave',
     downloadSysSave: 'Save & Download .systemsave',
     sysSettingTitle: 'SETTING_DISPLAY_LANGUAGE (Key 30001)',
-    sysSettingDesc: 'Controls the title screen and Options menu before loading a save.',
+    sysSettingDesc:
+      'Controls the title screen and Options menu before loading a save (filename must keep the leading dot: .systemsave).',
     langLabel: 'Language:',
     howTitle: 'Quick Guide',
     how1: 'Back up your original <code>save.lst</code> (and <code>.systemsave</code>) first.',
@@ -72,6 +80,12 @@ const I18N = {
     sysSaveMetaText: (len) => `File size: ${len.toLocaleString()} bytes`,
     loadedMsg: (name, kind) => `Loaded ${name} (${kind}) successfully.`,
     savedMsg: (name) => `Verified and downloaded patched ${name}.`,
+    savedSysDirectMsg: 'Saved .systemsave successfully! You can launch the game now.',
+    savedSysWrongNameMsg: (actualName) =>
+      `Saved as "${actualName}", which is missing the leading dot — rename it back to .systemsave (in Windows Explorer type .systemsave.) so the game reads it.`,
+    savedSysFallbackMsg:
+      'Downloaded, but browsers strip the leading dot to "systemsave" — rename it back to .systemsave (in Windows Explorer type .systemsave.) before replacing the file in your save folder.',
+    saveCancelledMsg: 'Save cancelled.',
     errPrefix: 'Error: ',
   },
 };
@@ -294,16 +308,40 @@ downloadSaveListBtn.addEventListener('click', () => {
   }
 });
 
-downloadSysSaveBtn.addEventListener('click', () => {
+downloadSysSaveBtn.addEventListener('click', async () => {
   if (!parsedSystemSave) return;
   const dict = t();
+  let out;
   try {
-    const out = buildPatchedSystemSave(parsedSystemSave, Number(sysLangSelect.value));
-    triggerDownload(out, '.systemsave');
-    showStatus(dict.savedMsg('.systemsave'), 'ok');
+    out = buildPatchedSystemSave(parsedSystemSave, Number(sysLangSelect.value));
   } catch (err) {
     showStatus(`${dict.errPrefix}${err.message || err}`, 'err');
+    return;
   }
+
+  if (typeof window.showSaveFilePicker === 'function') {
+    try {
+      const handle = await window.showSaveFilePicker({ suggestedName: '.systemsave' });
+      const writable = await handle.createWritable();
+      await writable.write(out);
+      await writable.close();
+      if (handle.name === '.systemsave') {
+        showStatus(dict.savedSysDirectMsg, 'ok');
+      } else {
+        showStatus(dict.savedSysWrongNameMsg(handle.name), 'err');
+      }
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        showStatus(dict.saveCancelledMsg, 'ok');
+        return;
+      }
+      // Fall through to standard blob download if Save As picker is unavailable/blocked
+    }
+  }
+
+  triggerDownload(out, '.systemsave');
+  showStatus(dict.savedSysFallbackMsg, 'err');
 });
 
 copyPathBtn.addEventListener('click', async () => {
