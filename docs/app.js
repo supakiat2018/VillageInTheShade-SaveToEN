@@ -11,7 +11,8 @@ const I18N = {
     title: 'Village in the Shade — เปลี่ยนภาษาไฟล์เซฟ',
     subtitle:
       'เลือกไฟล์ <code>save.lst</code> (เปลี่ยนภาษาของแต่ละช่องเซฟ) และ <code>.systemsave</code> (เปลี่ยนภาษาเมนูหน้าแรก) ทำงานในเบราว์เซอร์ของคุณเท่านั้น <strong>ไม่มีการอัปโหลดไฟล์ขึ้นเซิร์ฟเวอร์</strong>',
-    pathLabel: 'ตำแหน่งโฟลเดอร์เซฟบน Windows:',
+    pathLabel:
+      'ตำแหน่งโฟลเดอร์เซฟบน Windows (กด <strong>Win (Start) + R</strong> แล้ววาง/พิมพ์พาธด้านล่าง กด Enter):',
     copyBtn: 'คัดลอก',
     copiedBtn: 'คัดลอกแล้ว ✓',
     dropTitle: 'ลากไฟล์ <code>save.lst</code> และ <code>.systemsave</code> มาวางที่นี่',
@@ -52,7 +53,8 @@ const I18N = {
     title: 'Village in the Shade — Save Language Editor',
     subtitle:
       'Open <code>save.lst</code> (per-slot save language) and <code>.systemsave</code> (title/options language). Runs locally in your browser — <strong>nothing is uploaded</strong>.',
-    pathLabel: 'Windows Save Folder:',
+    pathLabel:
+      'Windows Save Folder (press <strong>Win + R</strong>, paste/type the path below, and press Enter):',
     copyBtn: 'Copy',
     copiedBtn: 'Copied ✓',
     dropTitle: 'Drop <code>save.lst</code> and <code>.systemsave</code> here',
